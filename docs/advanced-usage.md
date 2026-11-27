@@ -101,7 +101,7 @@ Configure window properties in `pake.json`:
 }
 ```
 
-`hide_title_bar` is the `pake.json` key (the CLI exposes it as `--hide-title-bar`). It is macOS only and ignored on Windows and Linux, which use `hide_window_decorations` (`--hide-window-decorations`) for frameless windows instead.
+`hide_title_bar` is the `pake.json` key (the CLI exposes it as `--hide-title-bar`). It is macOS only and ignored on Windows and Linux, which use `hide_window_decorations` (`--hide-window-decorations`) for frameless windows instead. Overlay title bars still show traffic lights; set `hide_traffic_lights` (`--hide-traffic-lights`) to remove them.
 
 ## Static File Packaging
 

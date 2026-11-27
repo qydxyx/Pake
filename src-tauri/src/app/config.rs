@@ -14,6 +14,10 @@ pub struct WindowConfig {
     pub transparent_title_bar: bool,
     #[serde(default)]
     pub hide_window_decorations: bool,
+    /// macOS only: hide the close/miniaturize/zoom traffic lights.
+    /// `--hide-title-bar` uses an overlay bar that still draws them.
+    #[serde(default)]
+    pub hide_traffic_lights: bool,
     pub fullscreen: bool,
     pub maximize: bool,
     pub width: f64,
@@ -344,6 +348,19 @@ mod tests {
         window["site_styles"] = false.into();
         let off: WindowConfig = serde_json::from_value(window).unwrap();
         assert!(!off.site_styles);
+    }
+
+    #[test]
+    fn hide_traffic_lights_are_opt_in() {
+        let window = config_for("https://example.com").windows.remove(0);
+        let mut window = serde_json::to_value(window).unwrap();
+        window.as_object_mut().unwrap().remove("hide_traffic_lights");
+        let legacy: WindowConfig = serde_json::from_value(window.clone()).unwrap();
+        assert!(!legacy.hide_traffic_lights);
+
+        window["hide_traffic_lights"] = true.into();
+        let asked: WindowConfig = serde_json::from_value(window).unwrap();
+        assert!(asked.hide_traffic_lights);
     }
 
     #[test]

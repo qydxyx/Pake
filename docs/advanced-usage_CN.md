@@ -101,7 +101,7 @@ fn handle_scroll(scroll_y: f64, scroll_x: f64) {
 }
 ```
 
-`hide_title_bar` 是 `pake.json` 中的字段名（CLI 对应参数为 `--hide-title-bar`），仅支持 macOS，在 Windows 和 Linux 上会被忽略，这两个平台改用 `hide_window_decorations`（`--hide-window-decorations`）。
+`hide_title_bar` 是 `pake.json` 中的字段名（CLI 对应参数为 `--hide-title-bar`），仅支持 macOS，在 Windows 和 Linux 上会被忽略，这两个平台改用 `hide_window_decorations`（`--hide-window-decorations`）。沉浸式标题栏仍会显示红绿灯；要去掉请设 `hide_traffic_lights`（`--hide-traffic-lights`）。
 
 ## 静态文件打包
 

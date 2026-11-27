@@ -5,6 +5,7 @@
       "url_type": "web",
       "hide_title_bar": true,
       "hide_window_decorations": false,
+      "hide_traffic_lights": false,
       "fullscreen": false,
       "width": 1200,
       "height": 780,

@@ -1072,6 +1072,10 @@ fn build_window(
             TitleBarStyle::Visible
         };
         window_builder = window_builder.title_bar_style(title_bar_style);
+        // Overlay title bars still draw traffic lights; drop chrome entirely.
+        if window_config.hide_traffic_lights {
+            window_builder = window_builder.decorations(false);
+        }
         if window_config.title_bar_follows_page() {
             window_builder = window_builder.hidden_title(true);
             // Open in the color title_bar.js last painted, so the bar does not

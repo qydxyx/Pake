@@ -10,6 +10,7 @@ export const DEFAULT_PAKE_OPTIONS: PakeCliOptions = {
   resizable: true,
   hideTitleBar: false,
   hideWindowDecorations: false,
+  hideTrafficLights: false,
   alwaysOnTop: false,
   appVersion: '1.0.0',
   darkMode: false,

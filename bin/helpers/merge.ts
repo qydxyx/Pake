@@ -46,6 +46,8 @@ export function buildWindowConfigOverrides(
     platform === 'darwin' ? options.hideTitleBar : false;
   const platformHideWindowDecorations =
     platform !== 'darwin' ? options.hideWindowDecorations : false;
+  const platformHideTrafficLights =
+    platform === 'darwin' ? options.hideTrafficLights : false;
   return {
     width: options.width,
     height: options.height,
@@ -54,6 +56,7 @@ export function buildWindowConfigOverrides(
     resizable: options.resizable ?? true,
     hide_title_bar: platformHideTitleBar,
     hide_window_decorations: platformHideWindowDecorations,
+    hide_traffic_lights: platformHideTrafficLights,
     activation_shortcut: options.activationShortcut,
     always_on_top: options.alwaysOnTop,
     dark_mode: options.darkMode,
@@ -626,6 +629,11 @@ export async function mergeConfig(
   if (options.hideWindowDecorations && platform === 'darwin') {
     logger.warn(
       '✼ --hide-window-decorations is only supported on Windows and Linux and will be ignored on this platform.',
+    );
+  }
+  if (options.hideTrafficLights && platform !== 'darwin') {
+    logger.warn(
+      '✼ --hide-traffic-lights is only supported on macOS and will be ignored on this platform.',
     );
   }
   const tauriConfWindowOptions = buildWindowConfigOverrides(options, platform);

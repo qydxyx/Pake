@@ -101,6 +101,27 @@ describe('buildWindowConfigOverrides', () => {
     ).toBe(false);
   });
 
+  it('only forwards hideTrafficLights on macOS', () => {
+    expect(
+      buildWindowConfigOverrides(
+        { ...makeOptions(), hideTrafficLights: true },
+        'darwin',
+      ).hide_traffic_lights,
+    ).toBe(true);
+    expect(
+      buildWindowConfigOverrides(
+        { ...makeOptions(), hideTrafficLights: true },
+        'linux',
+      ).hide_traffic_lights,
+    ).toBe(false);
+    expect(
+      buildWindowConfigOverrides(
+        { ...makeOptions(), hideTrafficLights: true },
+        'win32',
+      ).hide_traffic_lights,
+    ).toBe(false);
+  });
+
   it('only forwards hideWindowDecorations on Windows and Linux', () => {
     expect(
       buildWindowConfigOverrides(

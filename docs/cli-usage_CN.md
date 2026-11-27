@@ -197,6 +197,17 @@ pake https://github.com --name GitHub
 --hide-title-bar
 ```
 
+#### [hide-traffic-lights]
+
+隐藏 macOS 关闭、最小化、缩放红绿灯，默认为 `false`，仅 macOS 有效。
+
+`--hide-title-bar` 只是把标题栏叠到页面上，红绿灯仍会显示。页面自带按钮和红绿灯重叠时，请同时打开这两个选项。关闭窗口用 `Cmd+W`，最小化用 `Cmd+M`，或使用菜单栏。Windows / Linux 会忽略此选项（那边用 `--hide-window-decorations` 去掉窗口按钮）。
+
+```shell
+--hide-traffic-lights
+--hide-title-bar --hide-traffic-lights
+```
+
 #### [hide-window-decorations]
 
 在 Windows 和 Linux 上隐藏原生窗口装饰，移除标题栏和窗口控制按钮，并在顶部提供拖拽区域以移动窗口，可使用 `F11` 切换原生全屏，在 macOS 上会被忽略，默认为 `false`。

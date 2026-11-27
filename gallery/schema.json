@@ -59,6 +59,7 @@
         "min_width": { "type": "integer", "minimum": 0, "maximum": 4000 },
         "min_height": { "type": "integer", "minimum": 0, "maximum": 4000 },
         "hide_title_bar": { "type": "boolean" },
+        "hide_traffic_lights": { "type": "boolean" },
         "dark_mode": { "type": "boolean" },
         "incognito": { "type": "boolean" },
         "maximize": { "type": "boolean" },

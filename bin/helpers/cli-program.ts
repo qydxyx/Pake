@@ -55,6 +55,11 @@ ${green('|_|   \\__,_|_|\\_\\___|  can turn any webpage into a desktop app with 
       'Hide native window decorations on Windows and Linux',
       DEFAULT.hideWindowDecorations,
     )
+    .option(
+      '--hide-traffic-lights',
+      'For Mac, hide close/minimize/zoom traffic lights',
+      DEFAULT.hideTrafficLights,
+    )
     .option('--multi-arch', 'For Mac, both Intel and M1', DEFAULT.multiArch)
     .option(
       '--inject <files>',

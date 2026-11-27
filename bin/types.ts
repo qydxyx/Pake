@@ -35,6 +35,9 @@ export interface PakeCliOptions {
   // Hide native window decorations, default false. Windows and Linux only.
   hideWindowDecorations: boolean;
 
+  // Hide macOS traffic lights, default false. macOS only.
+  hideTrafficLights: boolean;
+
   // Enable windows always on top, default false
   alwaysOnTop: boolean;
 
@@ -186,6 +189,7 @@ export interface WindowConfig {
   url: string;
   hide_title_bar: boolean;
   hide_window_decorations: boolean;
+  hide_traffic_lights: boolean;
   fullscreen: boolean;
   maximize: boolean;
   width: number;

@@ -197,6 +197,17 @@ Enable or disable immersive header. Default is `false`. Use the following comman
 --hide-title-bar
 ```
 
+#### [hide-traffic-lights]
+
+Hide the macOS close, minimize, and zoom traffic lights. Default is `false`. macOS only.
+
+`--hide-title-bar` only overlays the title bar; the traffic lights stay on the page. Combine both when a site's own chrome collides with them. Close with `Cmd+W`, minimize with `Cmd+M`, or the application menu. Ignored on Windows and Linux (`--hide-window-decorations` already removes window controls there).
+
+```shell
+--hide-traffic-lights
+--hide-title-bar --hide-traffic-lights
+```
+
 #### [hide-window-decorations]
 
 Hide the native window decorations on Windows and Linux. Default is `false`. This removes the title bar and window controls, then adds a top drag region for moving the window. Use `F11` to toggle native fullscreen. Ignored on macOS.

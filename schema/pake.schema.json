@@ -63,6 +63,11 @@
       "description": "Windows/Linux only: hide native window decorations.",
       "default": false
     },
+    "hideTrafficLights": {
+      "type": "boolean",
+      "description": "macOS only: hide close/minimize/zoom traffic lights. Use with --hide-title-bar for a frameless overlay.",
+      "default": false
+    },
     "multiArch": {
       "type": "boolean",
       "description": "macOS only: build a universal binary for both Intel and Apple Silicon.",
